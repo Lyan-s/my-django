@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles/bootstrap/css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/main.css'}">
+
+</head>
+<body>
+    <nav>
+        <ul class="nav justify-content-center">
+
+            <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true"><h5>MyShop</h5></a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="{% url 'index' %}">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">About</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="{% url 'gallery' %}">Gallery</a>
+            </li>
+            <li>
+                <a class="nav-link " href="{% url 'signup' %}">Sign Up</a>
+            </li>
+            <li>
+                <a class="nav-link  "  href="{% url 'login' %}">Login</a>
+            </li>
+        </ul>
+
+    </nav>
+    
+    {% block content %}
+
+    {% endblock %}
+</body>
+</html>
